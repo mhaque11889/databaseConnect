@@ -1,59 +1,502 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🗄️ Database Connection API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A powerful, secure Laravel 12 REST API for dynamic multi-database query execution. Connect to **MySQL, SQL Server, and Oracle** databases on-the-fly with automatic token authentication, rate limiting, response compression, and comprehensive logging.
 
-## About Laravel
+## ✨ Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🔐 Security
+- **API Token Authentication** - Secure token-based access with SHA-256 hashing
+- **Google OAuth Admin Dashboard** - Manage tokens with Google login
+- **SQL Injection Prevention** - Prepared statements with parameter binding
+- **Origin/CORS Control** - Restrict tokens to specific origins
+- **Rate Limiting** - Per-token request throttling (per minute & per hour)
+- **Query Validation** - Automatic detection and prevention of dangerous queries
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📊 Functionality
+- **Dynamic Connections** - No pre-configured connections needed
+- **CTE Support** - Full support for Common Table Expressions (WITH clauses)
+- **Multiple Databases** - MySQL, SQL Server, Oracle support
+- **Query Timeout Control** - Configurable execution timeouts
+- **Automatic Compression** - gzip compression for large responses (70-90% reduction)
+- **Usage Tracking** - Comprehensive logging of all API requests
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🎯 Admin Dashboard
+- **Token Management** - Create, view, revoke, and delete API tokens
+- **Usage Statistics** - Real-time metrics and analytics per token
+- **Rate Limit Configuration** - Set custom limits per token
+- **Origin Whitelist** - Control which domains can use each token
+- **Activity Logs** - View all requests made with each token
 
-## Learning Laravel
+## 🚀 Quick Start
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Prerequisites
+- PHP 8.1+
+- Composer
+- Laravel 12.41.1
+- PDO extensions for databases you plan to use
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Installation
 
-## Laravel Sponsors
+1. **Clone and Install Dependencies**
+```bash
+cd databaseConnect
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+2. **Setup Environment**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+3. **Setup Database** (for admin dashboard)
+```bash
+php artisan migrate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4. **Install Google OAuth** (for admin panel)
+```bash
+composer require laravel/socialite
+```
 
-## Contributing
+5. **Configure Google OAuth**
+- Go to [Google Cloud Console](https://console.cloud.google.com/)
+- Create OAuth 2.0 credentials
+- Add redirect URI: `http://localhost:8000/admin/auth/google/callback`
+- Update `.env`:
+```env
+GOOGLE_CLIENT_ID=your_client_id
+GOOGLE_CLIENT_SECRET=your_client_secret
+ADMIN_EMAILS=your-email@gmail.com
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+6. **Run the Application**
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
 
-## Code of Conduct
+7. **Access Dashboard**
+- Visit: `http://localhost:8000/admin/login`
+- Sign in with Google
+- Create your first API token!
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🔌 API Endpoints
 
-## Security Vulnerabilities
+### Execute Query
+```http
+POST /api/query/execute
+X-API-Key: your_token_here
+Content-Type: application/json
+Accept-Encoding: gzip
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+{
+  "database_type": "mysql",
+  "hostname": "localhost",
+  "port": 3306,
+  "username": "root",
+  "password": "password",
+  "database": "mydb",
+  "query": "SELECT * FROM users WHERE id > ?",
+  "timeout": 30
+}
+```
 
-## License
+**Response:**
+```json
+{
+  "status": "success",
+  "code": 200,
+  "message": "Query executed successfully",
+  "data": {
+    "rows": [...],
+    "row_count": 42,
+    "execution_time_ms": 125.45,
+    "query_type": "SELECT"
+  },
+  "timestamp": "2025-12-03T10:30:00Z"
+}
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Test Connection
+```http
+POST /api/connection/test
+X-API-Key: your_token_here
+Content-Type: application/json
+
+{
+  "database_type": "mysql",
+  "hostname": "localhost",
+  "port": 3306,
+  "username": "root",
+  "password": "password",
+  "database": "mydb"
+}
+```
+
+### Validate Credentials
+```http
+POST /api/connection/validate
+X-API-Key: your_token_here
+Content-Type: application/json
+
+{
+  "database_type": "mysql",
+  "hostname": "localhost",
+  "port": 3306,
+  "username": "root",
+  "password": "password",
+  "database": "mydb"
+}
+```
+
+### Health Check
+```http
+GET /api/health
+
+{
+  "status": "success",
+  "message": "Database API is running",
+  "timestamp": "2025-12-03T10:30:00Z"
+}
+```
+
+## 🔑 Authentication
+
+### Method 1: X-API-Key Header (Recommended)
+```bash
+curl -X POST http://localhost:8000/api/query/execute \
+  -H "X-API-Key: dbapi_your_token_here"
+```
+
+### Method 2: Bearer Token
+```bash
+curl -X POST http://localhost:8000/api/query/execute \
+  -H "Authorization: Bearer dbapi_your_token_here"
+```
+
+## 📚 Supported Databases
+
+### MySQL
+```json
+{
+  "database_type": "mysql",
+  "hostname": "localhost",
+  "port": 3306,
+  "username": "root",
+  "password": "password",
+  "database": "mydb"
+}
+```
+
+### SQL Server
+```json
+{
+  "database_type": "sqlsrv",
+  "hostname": "server.example.com",
+  "port": 1433,
+  "username": "sa",
+  "password": "password",
+  "database": "mydb"
+}
+```
+
+### Oracle
+```json
+{
+  "database_type": "oracle",
+  "hostname": "oracle.example.com",
+  "port": 1521,
+  "username": "scott",
+  "password": "password",
+  "service_name": "ORCL"
+}
+```
+
+## 🗜️ Response Compression
+
+Large responses are automatically compressed using gzip when:
+- Client sends `Accept-Encoding: gzip` header
+- Response is larger than 1KB
+- Compression reduces size by at least 10%
+
+**Response Headers:**
+```
+Content-Encoding: gzip
+X-Original-Size: 5242880
+X-Compressed-Size: 512000
+X-Compression-Ratio: 90.24%
+```
+
+## 📊 Query Types Supported
+
+- **SELECT** - Data retrieval with full CTE support
+- **INSERT** - Insert records
+- **UPDATE** - Modify existing records
+- **DELETE** - Remove records
+- **CTE** - Common Table Expressions (WITH clause)
+- **CREATE** - Create tables/views
+- **DROP** - Drop objects
+- **ALTER** - Modify schema
+- **TRUNCATE** - Clear table data
+- **PROCEDURE** - Execute stored procedures
+- **METADATA** - SHOW, DESCRIBE queries
+
+## 🛡️ Security Features
+
+### Rate Limiting
+Each token can be configured with:
+- Max requests per minute (default: 60)
+- Max requests per hour (default: 1000)
+
+Exceeding limits returns HTTP 429 with retry information.
+
+### Origin Control
+Tokens can be restricted to specific origins:
+- Leave empty for all origins
+- Specify comma-separated list of allowed domains
+- Requests from other origins get HTTP 403
+
+### SQL Injection Prevention
+- All queries use prepared statements
+- Parameter binding prevents injection
+- Dangerous patterns are detected and blocked
+
+## 📊 Admin Dashboard Features
+
+### Token List
+- View all tokens with status
+- See usage statistics
+- Monitor rate limits and origins
+- Quick actions (view, revoke, activate, delete)
+
+### Create Token
+- Set token name and description
+- Configure rate limits
+- Set expiration date
+- Define allowed origins
+- Token shown only once (copy immediately!)
+
+### Token Details
+- View complete token information
+- See usage statistics and metrics
+- Review activity log (last 50 requests)
+- View success rate and average response time
+- Access compression statistics
+
+## 📁 Project Structure
+
+```
+app/
+├── Services/
+│   ├── DynamicConnectionManager.php    # Connection lifecycle
+│   ├── DatabaseConfigBuilder.php       # DB-specific configs
+│   ├── ConnectionValidator.php         # Credential validation
+│   ├── QueryExecutor.php               # Query execution
+│   └── QueryValidator.php              # Query validation
+├── Http/
+│   ├── Controllers/
+│   │   ├── Api/
+│   │   │   ├── QueryController.php     # Query execution API
+│   │   │   └── ConnectionController.php # Connection testing API
+│   │   └── Admin/
+│   │       ├── AuthController.php      # Google OAuth
+│   │       └── TokenController.php     # Token management
+│   ├── Middleware/
+│   │   ├── ValidateApiToken.php        # API authentication
+│   │   └── AdminAuthentication.php     # Admin session check
+│   └── Traits/
+│       └── ApiResponseTrait.php        # Standardized responses
+├── Models/
+│   ├── ApiToken.php                    # Token model
+│   ├── ApiTokenLog.php                 # Request logging
+│   └── AdminUser.php                   # Admin users
+└── Exceptions/
+    └── DatabaseQueryException.php      # Custom exceptions
+
+routes/
+├── api.php                             # API routes
+└── web.php                             # Web/admin routes
+
+resources/views/
+├── api-home.blade.php                  # API documentation page
+├── api-docs.blade.php                  # Full documentation
+└── admin/
+    ├── login.blade.php                 # Google login page
+    ├── layout.blade.php                # Admin base layout
+    └── tokens/
+        ├── index.blade.php             # Token list
+        ├── create.blade.php            # Create token form
+        └── show.blade.php              # Token details
+
+database/
+└── migrations/
+    └── 2025_12_03_000001_create_api_tokens_tables.php
+```
+
+## 🔍 Monitoring & Logging
+
+### Token Usage Tracking
+Each API request logs:
+- Token used
+- Endpoint accessed
+- HTTP method
+- Client IP address
+- User agent
+- Response status code
+- Execution time
+
+### Viewing Logs
+- Access through admin dashboard
+- View per-token activity
+- See response codes and timing
+- Track compression statistics
+
+## ⚙️ Configuration
+
+### .env Variables
+```env
+# App Configuration
+APP_NAME=DatabaseConnectAPI
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://api.example.com
+
+# Database (for admin dashboard)
+DB_CONNECTION=sqlite
+
+# Session Configuration
+SESSION_DRIVER=database
+
+# Cache Configuration
+CACHE_STORE=database
+
+# Google OAuth
+GOOGLE_CLIENT_ID=your_client_id
+GOOGLE_CLIENT_SECRET=your_client_secret
+GOOGLE_REDIRECT_URI=https://api.example.com/admin/auth/google/callback
+
+# Admin Emails (comma-separated)
+ADMIN_EMAILS=admin@company.com,dev@company.com
+```
+
+## 🚨 Error Responses
+
+### 401 Unauthorized
+```json
+{
+  "status": "error",
+  "code": 401,
+  "message": "API token required",
+  "errors": {
+    "authentication": "Please provide an API token"
+  },
+  "timestamp": "2025-12-03T10:30:00Z"
+}
+```
+
+### 429 Rate Limit
+```json
+{
+  "status": "error",
+  "code": 429,
+  "message": "Rate limit exceeded",
+  "errors": {
+    "rate_limit": "Too many requests. Limit: 60 requests per minute"
+  },
+  "retry_after": 60,
+  "timestamp": "2025-12-03T10:30:00Z"
+}
+```
+
+### 403 Origin Not Allowed
+```json
+{
+  "status": "error",
+  "code": 403,
+  "message": "Origin not allowed",
+  "errors": {
+    "origin": "Requests from this origin are not permitted"
+  },
+  "timestamp": "2025-12-03T10:30:00Z"
+}
+```
+
+## 📖 Example Usage
+
+### Execute CTE Query
+```bash
+curl -X POST http://localhost:8000/api/query/execute \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: dbapi_abc123..." \
+  -H "Accept-Encoding: gzip" \
+  -d '{
+    "database_type": "mysql",
+    "hostname": "localhost",
+    "port": 3306,
+    "username": "root",
+    "password": "password",
+    "database": "mydb",
+    "query": "WITH sales_2024 AS (SELECT * FROM sales WHERE year = 2024) SELECT * FROM sales_2024 WHERE amount > 1000"
+  }'
+```
+
+### Test Connection
+```bash
+curl -X POST http://localhost:8000/api/connection/test \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: dbapi_abc123..." \
+  -d '{
+    "database_type": "sqlsrv",
+    "hostname": "sqlserver.local",
+    "port": 1433,
+    "username": "sa",
+    "password": "YourPassword123!",
+    "database": "master"
+  }'
+```
+
+## 🐛 Troubleshooting
+
+### "Token not found" Error
+- Verify token is correct and not expired
+- Check admin dashboard for token status
+- Ensure token is active (not revoked)
+
+### "Origin not allowed" Error
+- Check allowed origins in token settings
+- Add current domain to allowed origins list
+- Leave empty to allow all origins
+
+### Rate Limit Exceeded
+- Check token's rate limit configuration
+- Wait for retry_after seconds
+- Consider increasing limits in admin dashboard
+
+### Compression Not Working
+- Ensure `Accept-Encoding: gzip` header is sent
+- Check response size (must be > 1KB)
+- Verify gzip extension is enabled in PHP
+
+## 📝 API Documentation
+
+For detailed API documentation with all parameters and response examples, visit:
+- **Live Documentation**: `http://localhost:8000/api-docs`
+- **Full Guide**: See `API_DOCUMENTATION.md`
+- **Setup Guide**: See `GOOGLE_AUTH_SETUP.md`
+- **Implementation Guide**: See `IMPLEMENTATION_GUIDE.md`
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is open-sourced software. See LICENSE file for details.
+
+## 📞 Support
+
+For issues, questions, or feature requests, please create an issue in the repository.
+
+---
+
+**Built with ❤️ using Laravel 12 | PHP 8.1+ | MySQL, SQL Server, Oracle**
