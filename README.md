@@ -3,11 +3,11 @@
 [![Laravel](https://img.shields.io/badge/Laravel-12.41.1-red.svg)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue.svg)](https://php.net)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://github.com/YOUR_USERNAME/databaseConnect/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/databaseConnect/actions)
+[![Tests](https://github.com/mhaque11889/databaseConnect/actions/workflows/tests.yml/badge.svg)](https://github.com/mhaque11889/databaseConnect/actions)
 
 A powerful, secure Laravel 12 REST API for dynamic multi-database query execution. Connect to **MySQL, SQL Server, and Oracle** databases on-the-fly with automatic token authentication, rate limiting, response compression, and comprehensive logging.
 
-> ⚠️ **Important**: Replace `YOUR_USERNAME` in the badges above with your actual GitHub username after pushing to GitHub.
+> ⚠️ **Important**: Replace `mhaque11889` in the badges above with your actual GitHub username after pushing to GitHub.
 
 ## ✨ Features
 
@@ -535,8 +535,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 🚀 [Deployment Guide](DEPLOYMENT.md)
 - 🔧 [Implementation Guide](IMPLEMENTATION_GUIDE.md)
 - 🔑 [Google Auth Setup](GOOGLE_AUTH_SETUP.md)
-- 🐛 [Report a Bug](https://github.com/YOUR_USERNAME/databaseConnect/issues/new?template=bug_report.md)
-- 💡 [Request a Feature](https://github.com/YOUR_USERNAME/databaseConnect/issues/new?template=feature_request.md)
+- 🐛 [Report a Bug](https://github.com/mhaque11889/databaseConnect/issues/new?template=bug_report.md)
+- 💡 [Request a Feature](https://github.com/mhaque11889/databaseConnect/issues/new?template=feature_request.md)
 
 ## 🙏 Acknowledgments
 
