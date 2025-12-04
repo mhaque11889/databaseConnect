@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 class ApiToken extends Model
 {
     protected $fillable = [
+        'admin_user_id',
         'name',
         'token',
         'description',
@@ -67,6 +68,14 @@ class ApiToken extends Model
     public function revoke(): void
     {
         $this->update(['is_active' => false]);
+    }
+
+    /**
+     * Admin user relationship
+     */
+    public function admin()
+    {
+        return $this->belongsTo(AdminUser::class, 'admin_user_id');
     }
 
     /**

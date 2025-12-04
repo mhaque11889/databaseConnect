@@ -1,6 +1,13 @@
 # 🗄️ Database Connection API
 
+[![Laravel](https://img.shields.io/badge/Laravel-12.41.1-red.svg)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue.svg)](https://php.net)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests](https://github.com/YOUR_USERNAME/databaseConnect/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/databaseConnect/actions)
+
 A powerful, secure Laravel 12 REST API for dynamic multi-database query execution. Connect to **MySQL, SQL Server, and Oracle** databases on-the-fly with automatic token authentication, rate limiting, response compression, and comprehensive logging.
+
+> ⚠️ **Important**: Replace `YOUR_USERNAME` in the badges above with your actual GitHub username after pushing to GitHub.
 
 ## ✨ Features
 
@@ -30,10 +37,29 @@ A powerful, secure Laravel 12 REST API for dynamic multi-database query executio
 ## 🚀 Quick Start
 
 ### Prerequisites
-- PHP 8.1+
+- PHP 8.3+
 - Composer
 - Laravel 12.41.1
 - PDO extensions for databases you plan to use
+
+#### System Dependencies (Important!)
+
+Depending on which databases you plan to connect to, install the required system dependencies:
+
+**For MySQL:** Usually pre-installed with PHP  
+**For Oracle:** Requires [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client/)
+```bash
+apt-get install oracle-instantclient
+pecl install oci8
+```
+
+**For SQL Server:** Requires [Microsoft ODBC Driver](https://docs.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server)
+```bash
+apt-get install msodbcsql17  # or msodbcsql18
+pecl install sqlsrv pdo_sqlsrv
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md#1a-system-dependencies-installation) for detailed installation instructions.
 
 ### Installation
 
@@ -487,16 +513,37 @@ For detailed API documentation with all parameters and response examples, visit:
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 🔒 Security
+
+If you discover a security vulnerability, please review our [Security Policy](SECURITY.md).
 
 ## 📄 License
 
-This project is open-sourced software. See LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 📞 Support
 
-For issues, questions, or feature requests, please create an issue in the repository.
+- 📚 [API Documentation](API_DOCUMENTATION.md)
+- 🚀 [Deployment Guide](DEPLOYMENT.md)
+- 🔧 [Implementation Guide](IMPLEMENTATION_GUIDE.md)
+- 🔑 [Google Auth Setup](GOOGLE_AUTH_SETUP.md)
+- 🐛 [Report a Bug](https://github.com/YOUR_USERNAME/databaseConnect/issues/new?template=bug_report.md)
+- 💡 [Request a Feature](https://github.com/YOUR_USERNAME/databaseConnect/issues/new?template=feature_request.md)
+
+## 🙏 Acknowledgments
+
+- Built with [Laravel](https://laravel.com)
+- Inspired by the need for flexible, secure database connectivity
+- Thanks to all contributors who help improve this project
 
 ---
 
-**Built with ❤️ using Laravel 12 | PHP 8.1+ | MySQL, SQL Server, Oracle**
+**Built with ❤️ using Laravel 12 | PHP 8.3+ | MySQL, SQL Server, Oracle**

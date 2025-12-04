@@ -14,8 +14,8 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             line-height: 1.6;
-            color: #f0f0f0;
-            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: #1f2937;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e5e7eb 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -23,19 +23,19 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            background: #2a2a2a;
+            background: #ffffff;
             border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
-            border: 2px solid #3a3a3a;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
             overflow: hidden;
         }
         
         .header {
-            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-            color: #FFD700;
+            background: #000000;
+            color: #ffffff;
             padding: 40px;
             text-align: center;
-            border-bottom: 3px solid #FFD700;
+            border-bottom: none;
         }
         
         .header h1 {
@@ -57,15 +57,15 @@
         }
         
         .section h2 {
-            color: #FFD700;
+            color: #1f2937;
             font-size: 1.8em;
             margin-bottom: 20px;
-            border-bottom: 3px solid #FFD700;
+            border-bottom: 3px solid #3b82f6;
             padding-bottom: 10px;
         }
         
         .section h3 {
-            color: #FFD700;
+            color: #1f2937;
             font-size: 1.3em;
             margin: 20px 0 10px;
         }
@@ -78,16 +78,16 @@
         }
         
         .endpoint-card {
-            background: #1a1a1a;
-            border: 2px solid #3a3a3a;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
             border-radius: 8px;
             padding: 20px;
             transition: all 0.3s ease;
         }
         
         .endpoint-card:hover {
-            border-color: #FFD700;
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
             transform: translateY(-2px);
         }
         
@@ -112,14 +112,14 @@
         
         .endpoint-url {
             font-family: 'Courier New', monospace;
-            background: #000;
-            color: #FFD700;
+            background: #1f2937;
+            color: #60a5fa;
             padding: 10px;
             border-radius: 4px;
             margin: 10px 0;
             font-size: 0.9em;
             word-break: break-all;
-            border: 1px solid #3a3a3a;
+            border: 1px solid #374151;
         }
         
         .database-types {
@@ -130,16 +130,16 @@
         }
         
         .db-badge {
-            background: #FFD700;
-            color: #000;
+            background: #3b82f6;
+            color: #ffffff;
             padding: 8px 16px;
             border-radius: 20px;
             font-weight: 600;
         }
         
         .code-block {
-            background: #1e1e1e;
-            color: #d4d4d4;
+            background: #1f2937;
+            color: #e5e7eb;
             padding: 20px;
             border-radius: 8px;
             overflow-x: auto;
@@ -165,9 +165,9 @@
             align-items: center;
             gap: 10px;
             padding: 12px;
-            background: #1a1a1a;
+            background: #f9fafb;
             border-radius: 6px;
-            border: 1px solid #3a3a3a;
+            border: 1px solid #e5e7eb;
         }
         
         .feature-icon {
@@ -178,8 +178,8 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #FFD700;
-            color: #000;
+            background: #10b981;
+            color: #ffffff;
             padding: 8px 16px;
             border-radius: 20px;
             font-weight: 600;
@@ -189,7 +189,7 @@
         .status-dot {
             width: 10px;
             height: 10px;
-            background: #000;
+            background: #ffffff;
             border-radius: 50%;
             animation: pulse 2s infinite;
         }
@@ -200,24 +200,24 @@
         }
         
         .quick-start {
-            background: #1a1a1a;
+            background: #f9fafb;
             padding: 20px;
             border-radius: 8px;
-            border-left: 4px solid #FFD700;
+            border-left: 4px solid #3b82f6;
         }
         
         .footer {
-            background: #000;
+            background: #000000;
             padding: 30px;
             text-align: center;
-            color: #FFD700;
-            border-top: 2px solid #FFD700;
+            color: #ffffff;
+            border-top: none;
         }
         
         .docs-link {
             display: inline-block;
-            background: #FFD700;
-            color: #000;
+            background: #3b82f6;
+            color: #ffffff;
             padding: 12px 30px;
             border-radius: 6px;
             text-decoration: none;
@@ -227,9 +227,9 @@
         }
         
         .docs-link:hover {
-            background: #FFC700;
+            background: #2563eb;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
         }
     </style>
 </head>
@@ -290,39 +290,104 @@
             </div>
             
             <div class="section">
-                <h2>🚀 Quick Start</h2>
-                <div class="quick-start">
-                    <h3>Example Request - Execute Query</h3>
+                <h2>🎯 Getting Started (Step-by-Step)</h2>
+                
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">Step 1: Create an API Token</h3>
+                    <p style="margin-bottom: 10px;"><strong>⚠️ Important:</strong> You must have an admin account first. Contact your administrator to:</p>
+                    <ul style="margin-left: 20px; color: #4b5563; margin-bottom: 15px;">
+                        <li>Visit <a href="/admin/login" style="color: #3b82f6;">Admin Dashboard</a></li>
+                        <li>Sign in with your Google account</li>
+                        <li>Go to "Create Token" page</li>
+                        <li>Fill in the token details</li>
+                    </ul>
+                    <p style="color: #3b82f6;"><strong>Token Creation Form:</strong></p>
+                    <div class="code-block" style="margin: 10px 0;">
+<pre>Name: My App Token
+Description: Token for my application
+Expiration: 90 days
+Rate Limit (per minute): 60
+Rate Limit (per hour): 1000
+Allowed Origins: (leave empty for all)</pre>
+                    </div>
+                    <p style="margin-top: 15px; color: #3b82f6;"><strong>⚡ Critical:</strong> Copy your token immediately after creation. You won't be able to see it again!</p>
+                    <p style="color: #10b981;">Your token will look like: <code>dbapi_abc123xyz...</code></p>
+                </div>
+
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">Step 2: Test Your Token</h3>
+                    <p style="margin-bottom: 10px;">Before executing queries, test your connection to ensure everything works:</p>
+                    <div class="code-block">
+<pre>curl -X POST {{ url('/api/connection/test') }} \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: dbapi_your_token_here" \
+  -d '{
+    "database_type": "mysql",
+    "hostname": "localhost",
+    "port": 3306,
+    "username": "root",
+    "password": "your_password",
+    "database": "mydb"
+  }'</pre>
+                    </div>
+                    <p style="margin-top: 10px; color: #10b981;">✅ Success Response: Will return connection status and details</p>
+                </div>
+
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">Step 3: Execute Your First Query</h3>
+                    <p style="margin-bottom: 10px;">Once token is validated, execute SQL queries:</p>
                     <div class="code-block">
 <pre>curl -X POST {{ url('/api/query/execute') }} \
   -H "Content-Type: application/json" \
-  -H "X-API-Key: your_api_token_here" \
+  -H "X-API-Key: dbapi_your_token_here" \
   -H "Accept-Encoding: gzip" \
   -d '{
     "database_type": "mysql",
     "hostname": "localhost",
     "port": 3306,
-    "username": "your_username",
+    "username": "root",
     "password": "your_password",
-    "database": "your_database",
-    "query": "SELECT * FROM users LIMIT 10"
+    "database": "mydb",
+    "query": "SELECT * FROM users WHERE status = ? LIMIT 10",
+    "timeout": 30
   }'</pre>
                     </div>
-                    
-                    <h3>Example Response</h3>
+                    <p style="margin-top: 10px; color: #10b981;">✅ Success Response:</p>
                     <div class="code-block">
 <pre>{
   "status": "success",
   "code": 200,
   "message": "Query executed successfully",
-  "timestamp": "2025-12-03T10:30:00Z",
   "data": {
-    "rows": [...],
-    "row_count": 10,
-    "execution_time_ms": 125.45,
+    "rows": [
+      {"id": 1, "name": "John Doe", "status": "active"},
+      {"id": 2, "name": "Jane Smith", "status": "active"}
+    ],
+    "row_count": 2,
+    "execution_time_ms": 45.32,
     "query_type": "SELECT"
-  }
+  },
+  "timestamp": "2025-12-04T10:30:00Z"
 }</pre>
+                    </div>
+                </div>
+
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">Advanced Example: CTE Query</h3>
+                    <p style="margin-bottom: 10px;">Execute complex queries with Common Table Expressions:</p>
+                    <div class="code-block">
+<pre>curl -X POST {{ url('/api/query/execute') }} \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: dbapi_your_token_here" \
+  -d '{
+    "database_type": "mysql",
+    "hostname": "localhost",
+    "port": 3306,
+    "username": "root",
+    "password": "your_password",
+    "database": "mydb",
+    "query": "WITH active_users AS (SELECT * FROM users WHERE status = 1) SELECT COUNT(*) as total FROM active_users"
+  }'</pre>
                     </div>
                 </div>
             </div>
@@ -333,6 +398,10 @@
                     <div class="feature-item">
                         <span class="feature-icon">🔐</span>
                         <span>API Token Authentication</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👤</span>
+                        <span>Google OAuth Admin Dashboard</span>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">🔒</span>
@@ -364,7 +433,11 @@
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">📊</span>
-                        <span>Execution Time Metrics</span>
+                        <span>Usage Statistics & Logging</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📝</span>
+                        <span>CTE Support (WITH clauses)</span>
                     </div>
                     <div class="feature-item">
                         <span class="feature-icon">✅</span>
@@ -375,7 +448,7 @@
                         <span>Dynamic Connections</span>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-icon">📝</span>
+                        <span class="feature-icon">📋</span>
                         <span>Detailed Error Messages</span>
                     </div>
                 </div>
@@ -384,8 +457,8 @@
             <div class="section">
                 <h2>🔐 Authentication</h2>
                 <p>All API endpoints require authentication using an API token. Obtain your token from the admin dashboard.</p>
-                <div style="background: #1a1a1a; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #FFD700;">
-                    <h3 style="color: #FFD700; margin-bottom: 15px;">Authentication Methods</h3>
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">Authentication Methods</h3>
                     <p><strong>Option 1: X-API-Key Header (Recommended)</strong></p>
                     <div class="code-block" style="margin: 10px 0;">
 <pre>X-API-Key: your_token_here</pre>
@@ -395,14 +468,14 @@
 <pre>Authorization: Bearer your_token_here</pre>
                     </div>
                 </div>
-                <div style="background: #1a1a1a; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #FFD700;">
-                    <h3 style="color: #FFD700; margin-bottom: 15px;">🗜️ Response Compression</h3>
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 15px;">🗜️ Response Compression</h3>
                     <p>For large result sets, the API automatically compresses responses using gzip when the client sends:</p>
                     <div class="code-block" style="margin: 10px 0;">
 <pre>Accept-Encoding: gzip</pre>
                     </div>
                     <p style="margin-top: 10px;"><strong>Compression Benefits:</strong></p>
-                    <ul style="margin-left: 20px; margin-top: 10px; color: #e0e0e0;">
+                    <ul style="margin-left: 20px; margin-top: 10px; color: #4b5563;">
                         <li>Reduces response size by 70-90% for large datasets</li>
                         <li>Faster data transfer over network</li>
                         <li>Automatic decompression by modern HTTP clients</li>

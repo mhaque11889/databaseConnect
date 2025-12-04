@@ -48,8 +48,13 @@ class DynamicConnectionManager
         // Generate unique connection name
         $connectionName = $this->generateConnectionName($credentials);
 
-        // Set the configuration
-        Config::set("database.connections.{$connectionName}", $config);
+        // For SQL Server, use custom PDO resolver to handle DSN properly
+        if (strtolower($credentials['database_type']) === 'sqlsrv') {
+            $this->registerSQLServerConnection($connectionName, $config);
+        } else {
+            // Set the configuration for other database types
+            Config::set("database.connections.{$connectionName}", $config);
+        }
 
         // Store in active connections
         $this->activeConnections[$connectionName] = [
@@ -59,6 +64,32 @@ class DynamicConnectionManager
         ];
 
         return $connectionName;
+    }
+
+    /**
+     * Register SQL Server connection with custom PDO resolver
+     *
+     * @param string $connectionName
+     * @param array $config
+     * @return void
+     */
+    private function registerSQLServerConnection(string $connectionName, array $config): void
+    {
+        // Store config
+        Config::set("database.connections.{$connectionName}", $config);
+
+        // Override PDO resolver to use custom DSN
+        DB::extend($connectionName, function($config, $name) {
+            $dsn = $config['dsn'];
+            $username = $config['username'];
+            $password = $config['password'];
+
+            $pdo = new \PDO($dsn, $username, $password, [
+                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+            ]);
+
+            return new \Illuminate\Database\SqlServerConnection($pdo, $config['database'], $config['prefix'] ?? '', $config);
+        });
     }
 
     /**
@@ -80,7 +111,14 @@ class DynamicConnectionManager
                 ];
             }
 
-            // Create temporary connection
+            $dbType = strtolower($credentials['database_type']);
+
+            // For SQL Server, use direct PDO connection to handle SSL properly
+            if ($dbType === 'sqlsrv') {
+                return $this->testSQLServerConnection($credentials);
+            }
+
+            // For other databases, use Laravel connection manager
             $connectionName = $this->createConnection($credentials);
 
             // Try to connect and execute a simple query
@@ -107,7 +145,7 @@ class DynamicConnectionManager
         } catch (PDOException $e) {
             return [
                 'success' => false,
-                'message' => 'Connection failed',
+                'message' => 'Connection failed - testConnection',
                 'details' => [
                     'error' => $e->getMessage(),
                     'code' => $e->getCode(),
@@ -116,7 +154,69 @@ class DynamicConnectionManager
         } catch (Exception $e) {
             return [
                 'success' => false,
-                'message' => 'Connection test failed',
+                'message' => 'Connection test failed - testConnection',
+                'details' => [
+                    'error' => $e->getMessage(),
+                ],
+            ];
+        }
+    }
+
+    /**
+     * Test SQL Server connection using direct PDO
+     * This bypasses Laravel's connection manager to properly handle SSL options
+     *
+     * @param array $credentials
+     * @return array
+     */
+    private function testSQLServerConnection(array $credentials): array
+    {
+        try {
+            $host = $credentials['hostname'];
+            $port = $credentials['port'] ?? 1433;
+            $database = $credentials['database'];
+            $username = $credentials['username'];
+            $password = $credentials['password'];
+
+            // Build DSN with self-signed certificate trust and timeout settings
+            // Timeout must be in DSN for SQL Server, not as PDO attribute
+            $dsn = "sqlsrv:Server={$host},{$port};Database={$database};TrustServerCertificate=yes;Encrypt=no;ConnectionPooling=0;LoginTimeout=5";
+
+            // Create direct PDO connection
+            $pdo = new \PDO($dsn, $username, $password);
+
+            // Test the connection
+            $result = $pdo->query('SELECT 1 as test')->fetch(\PDO::FETCH_ASSOC);
+
+            // Get server version
+            $versionResult = $pdo->query('SELECT @@version as version')->fetch(\PDO::FETCH_ASSOC);
+            $serverVersion = $versionResult['version'] ?? 'Unknown';
+
+            $pdo = null; // Close connection
+
+            return [
+                'success' => true,
+                'message' => 'Connection successful',
+                'details' => [
+                    'database_type' => 'sqlsrv',
+                    'hostname' => $host,
+                    'database' => $database,
+                    'server_version' => $serverVersion,
+                ],
+            ];
+        } catch (\PDOException $e) {
+            return [
+                'success' => false,
+                'message' => 'Connection failed - testSQLServerConnection',
+                'details' => [
+                    'error' => $e->getMessage(),
+                    'code' => $e->getCode(),
+                ],
+            ];
+        } catch (Exception $e) {
+            return [
+                'success' => false,
+                'message' => 'Connection test failed - testSQLServerConnection',
                 'details' => [
                     'error' => $e->getMessage(),
                 ],

@@ -22,3 +22,13 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Database files
+*.sqlite
+*.sqlite-journal
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# Internal documentation (not needed in repo)
+PRE_COMMIT_CHECKLIST.md
+GITHUB_SETUP.md

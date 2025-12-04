@@ -11,7 +11,7 @@
     
     @if(session('plain_token'))
         <div class="token-display">
-            <h3 style="color: #667eea; margin-bottom: 10px;">🎉 Token Created Successfully!</h3>
+            <h3 style="color: #3b82f6; margin-bottom: 10px;">🎉 Token Created Successfully!</h3>
             <p><strong>Copy this token now. You won't be able to see it again!</strong></p>
             <div class="token-value" id="tokenValue">{{ session('plain_token') }}</div>
             <button onclick="copyToken()" class="btn btn-primary" style="margin-top: 10px;">📋 Copy Token</button>

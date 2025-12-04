@@ -34,4 +34,22 @@ class AdminUser extends Model
         $allowedEmails = config('auth.admin_emails', []);
         return in_array($this->email, $allowedEmails);
     }
+
+    /**
+     * Check if user is super admin
+     * Only mhaque@aes.ac.in can see all tokens and manage other admins' tokens
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->email === 'mhaque@aes.ac.in';
+    }
+
+    /**
+     * Relationship: Tokens created by this admin
+     */
+    public function tokens()
+    {
+        return $this->hasMany(ApiToken::class);
+    }
 }
+

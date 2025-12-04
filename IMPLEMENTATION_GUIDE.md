@@ -38,6 +38,19 @@ A Laravel-based REST API that allows users to dynamically connect to multiple da
   - Configure APP_KEY, APP_URL ✅ Generated
   - Set default timezone and locale ✅ Ready
 
+- [x] **Task 1.4:** Install system dependencies for database drivers
+  - **For Oracle Support:**
+    - Install Oracle Instant Client (Linux): `apt-get install oracle-instantclient`
+    - Or download from: https://www.oracle.com/database/technologies/instant-client/
+    - Set `LD_LIBRARY_PATH=/usr/lib/oracle/client64/lib:$LD_LIBRARY_PATH`
+    - Install PHP OCI extension: `pecl install oci8`
+  
+  - **For SQL Server Support:**
+    - Install Microsoft ODBC Driver for SQL Server
+    - Linux: `apt-get install msodbcsql17` (or msodbcsql18 for newer versions)
+    - Install PHP sqlsrv extension: `pecl install sqlsrv`
+    - Install PHP pdo_sqlsrv extension: `pecl install pdo_sqlsrv`
+
 ---
 
 ### ✅ Phase 2: Database Connection Management

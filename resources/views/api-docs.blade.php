@@ -10,14 +10,14 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background: #f6f8fa;
+            background: #f5f7fa;
         }
         
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #000000;
             color: white;
             padding: 30px 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
         
         .header .container {
@@ -34,16 +34,17 @@
         }
         
         .back-link {
-            background: rgba(255,255,255,0.2);
-            color: white;
+            background: #ffffff;
+            color: #000000;
             padding: 10px 20px;
             border-radius: 6px;
             text-decoration: none;
             transition: all 0.3s ease;
+            font-weight: 600;
         }
         
         .back-link:hover {
-            background: rgba(255,255,255,0.3);
+            background: #e5e7eb;
         }
         
         .markdown-body {
@@ -53,8 +54,9 @@
             margin: 40px auto;
             padding: 45px;
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
         }
         
         @media (max-width: 767px) {

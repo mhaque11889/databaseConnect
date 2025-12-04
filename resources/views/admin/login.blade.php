@@ -13,7 +13,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e5e7eb 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -24,7 +24,7 @@
         .login-container {
             background: white;
             border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             padding: 50px;
             max-width: 450px;
             width: 100%;
@@ -37,13 +37,13 @@
         }
         
         h1 {
-            color: #000;
+            color: #1f2937;
             margin-bottom: 10px;
             font-size: 2em;
         }
         
         .subtitle {
-            color: #666;
+            color: #6b7280;
             margin-bottom: 40px;
             font-size: 1.1em;
         }
@@ -53,9 +53,9 @@
             align-items: center;
             gap: 12px;
             background: white;
-            color: #333;
+            color: #1f2937;
             padding: 14px 28px;
-            border: 2px solid #ddd;
+            border: 2px solid #e5e7eb;
             border-radius: 8px;
             font-size: 1.1em;
             font-weight: 500;
@@ -65,8 +65,8 @@
         }
         
         .google-btn:hover {
-            border-color: #FFD700;
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
             transform: translateY(-2px);
         }
         
@@ -97,7 +97,7 @@
         .back-link {
             display: inline-block;
             margin-top: 30px;
-            color: #FFD700;
+            color: #3b82f6;
             text-decoration: none;
             font-weight: 500;
         }

@@ -36,7 +36,7 @@
             <input type="number" id="expiry_days" name="expiry_days" class="form-control" 
                    min="1" max="3650" placeholder="Leave empty for no expiration"
                    value="{{ old('expiry_days') }}">
-            <small style="color: #b0b0b0;">Optional: Number of days until token expires (max 3650 days / ~10 years)</small>
+            <small style="color: #6b7280;">Optional: Number of days until token expires (max 3650 days / ~10 years)</small>
             @error('expiry_days')
                 <small style="color: #ef4444;">{{ $message }}</small>
             @enderror
@@ -47,7 +47,7 @@
                 <label for="rate_limit_per_minute">Rate Limit (per minute)</label>
                 <input type="number" id="rate_limit_per_minute" name="rate_limit_per_minute" class="form-control" 
                        min="1" max="1000" value="{{ old('rate_limit_per_minute', 60) }}" required>
-                <small style="color: #b0b0b0;">Max requests per minute (default: 60)</small>
+                <small style="color: #6b7280;">Max requests per minute (default: 60)</small>
                 @error('rate_limit_per_minute')
                     <small style="color: #ef4444;">{{ $message }}</small>
                 @enderror
@@ -57,7 +57,7 @@
                 <label for="rate_limit_per_hour">Rate Limit (per hour)</label>
                 <input type="number" id="rate_limit_per_hour" name="rate_limit_per_hour" class="form-control" 
                        min="1" max="100000" value="{{ old('rate_limit_per_hour', 1000) }}" required>
-                <small style="color: #b0b0b0;">Max requests per hour (default: 1000)</small>
+                <small style="color: #6b7280;">Max requests per hour (default: 1000)</small>
                 @error('rate_limit_per_hour')
                     <small style="color: #ef4444;">{{ $message }}</small>
                 @enderror
@@ -69,7 +69,7 @@
             <textarea id="allowed_origins" name="allowed_origins" class="form-control" rows="3"
                       placeholder="Leave empty to allow all origins, or enter origins separated by commas:
 https://example.com, https://app.example.com">{{ old('allowed_origins') }}</textarea>
-            <small style="color: #b0b0b0;">Optional: Comma-separated list of allowed origins. Leave empty to allow requests from any origin.</small>
+            <small style="color: #6b7280;">Optional: Comma-separated list of allowed origins. Leave empty to allow requests from any origin.</small>
             @error('allowed_origins')
                 <small style="color: #ef4444;">{{ $message }}</small>
             @enderror
