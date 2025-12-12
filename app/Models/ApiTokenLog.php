@@ -16,11 +16,16 @@ class ApiTokenLog extends Model
         'user_agent',
         'response_code',
         'execution_time_ms',
+        'request_data',
+        'response_data',
+        'error_message',
         'created_at',
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
+        'request_data' => 'array',
+        'response_data' => 'array',
     ];
 
     /**

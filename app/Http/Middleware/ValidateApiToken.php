@@ -178,15 +178,58 @@ class ValidateApiToken
      */
     private function logRequest(Request $request, ApiToken $token, $response): void
     {
-        $executionTime = defined('LARAVEL_START') ? (microtime(true) - LARAVEL_START) * 1000 : null;
+        try {
+            $executionTime = defined('LARAVEL_START') ? (microtime(true) - LARAVEL_START) * 1000 : null;
+            
+            // Always capture request data (sanitize sensitive fields)
+            $requestData = $request->all();
+            $sensitiveFields = ['password', 'token', 'secret', 'key', 'credential'];
+            foreach ($sensitiveFields as $field) {
+                if (isset($requestData[$field])) {
+                    $requestData[$field] = '***REDACTED***';
+                }
+            }
+            
+            // Extract error message and response data ONLY for error responses (4xx, 5xx)
+            $errorMessage = null;
+            $responseData = null;
+            
+            if ($response->status() >= 400) {
+                try {
+                    $responseBody = json_decode($response->getContent(), true);
+                    if (isset($responseBody['message'])) {
+                        $errorMessage = $responseBody['message'];
+                    }
+                    if (isset($responseBody['errors'])) {
+                        $responseData = $responseBody['errors'];
+                    }
+                } catch (\Exception $e) {
+                    // Response might not be JSON, that's ok
+                }
+            }
 
-        $token->recordUsage(
-            endpoint: $request->path(),
-            method: $request->method(),
-            ipAddress: $request->ip(),
-            userAgent: $request->userAgent(),
-            responseCode: $response->status(),
-            executionTime: $executionTime
-        );
+            $token->logs()->create([
+                'endpoint' => $request->path(),
+                'method' => $request->method(),
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'response_code' => $response->status(),
+                'execution_time_ms' => $executionTime,
+                'request_data' => !empty($requestData) ? $requestData : null,
+                'response_data' => $responseData, // Only populated on error (4xx, 5xx)
+                'error_message' => $errorMessage, // Only populated on error (4xx, 5xx)
+                'created_at' => now(),
+            ]);
+            
+            $token->increment('usage_count');
+            $token->update(['last_used_at' => now()]);
+        } catch (\Exception $e) {
+            // Log the error but don't fail the request
+            \Log::warning('Failed to log API request', [
+                'token_id' => $token->id,
+                'error' => $e->getMessage(),
+                'endpoint' => $request->path(),
+            ]);
+        }
     }
 }

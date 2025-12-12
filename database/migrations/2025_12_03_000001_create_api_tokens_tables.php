@@ -38,6 +38,9 @@ return new class extends Migration
             $table->text('user_agent')->nullable();
             $table->integer('response_code');
             $table->decimal('execution_time_ms', 10, 2)->nullable();
+            $table->json('request_data')->nullable()->comment('Request parameters (sanitized)');
+            $table->json('response_data')->nullable()->comment('Response data for error responses');
+            $table->text('error_message')->nullable()->comment('Error message if request failed');
             $table->timestamp('created_at');
             
             $table->index(['api_token_id', 'created_at']);
