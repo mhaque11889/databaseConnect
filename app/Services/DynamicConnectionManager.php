@@ -80,7 +80,7 @@ class DynamicConnectionManager
 
         // Override PDO resolver to use custom DSN
         DB::extend($connectionName, function($config, $name) {
-            $dsn = $config['dsn'];
+            $dsn = $config['dsn'] ?? "sqlsrv:Server={$config['host']},{$config['port']};Database={$config['database']}";
             $username = $config['username'];
             $password = $config['password'];
 

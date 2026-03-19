@@ -58,11 +58,16 @@ class DatabaseConfigBuilder
      */
     private function buildSQLServerConfig(array $credentials): array
     {
+        $host = $credentials['hostname'];
+        $port = $credentials['port'] ?? 1433;
+        $database = $credentials['database'];
+
         return [
             'driver' => 'sqlsrv',
-            'host' => $credentials['hostname'],
-            'port' => $credentials['port'] ?? 1433,
-            'database' => $credentials['database'],
+            'host' => $host,
+            'port' => $port,
+            'database' => $database,
+            'dsn' => "sqlsrv:Server={$host},{$port};Database={$database}",
             'username' => $credentials['username'],
             'password' => $credentials['password'],
             'charset' => $credentials['charset'] ?? 'utf8',
