@@ -7,7 +7,6 @@
 
 A powerful, secure Laravel 12 REST API for dynamic multi-database query execution. Connect to **MySQL, SQL Server, and Oracle** databases on-the-fly with automatic token authentication, rate limiting, response compression, and comprehensive logging.
 
-> ⚠️ **Important**: Replace `mhaque11889` in the badges above with your actual GitHub username after pushing to GitHub.
 
 ## ✨ Features
 
