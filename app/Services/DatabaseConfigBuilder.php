@@ -67,7 +67,7 @@ class DatabaseConfigBuilder
             'host' => $host,
             'port' => $port,
             'database' => $database,
-            'dsn' => "sqlsrv:Server={$host},{$port};Database={$database}",
+            'dsn' => "sqlsrv:Server={$host},{$port};Database={$database};TrustServerCertificate=yes;Encrypt=no;ConnectionPooling=0;LoginTimeout=5",
             'username' => $credentials['username'],
             'password' => $credentials['password'],
             'charset' => $credentials['charset'] ?? 'utf8',
