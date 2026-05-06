@@ -164,10 +164,10 @@ A Laravel-based REST API that allows users to dynamically connect to multiple da
   - Location: `config/cors.php`
   - Allow necessary origins for API access
 
-- [ ] **Task 7.2:** Add Rate Limiting
+- [x] **Task 7.2:** Add Rate Limiting
   - Apply throttle middleware to API routes
-  - Configure in `app/Http/Kernel.php`
-  - Custom rate limits per endpoint
+  - Configure rate limiter in `app/Providers/AppServiceProvider.php`
+  - Custom rate limits per endpoint (Default: 60 req/min)
 
 - [ ] **Task 7.3:** Add Request Logging
   - Location: `app/Http/Middleware/LogApiRequests.php`
@@ -181,24 +181,6 @@ A Laravel-based REST API that allows users to dynamically connect to multiple da
 - [ ] **Task 7.5:** Input Sanitization
   - Ensure all inputs are sanitized
   - Prevent SQL injection through prepared statements
-
----
-
-### ✅ Phase 8: Testing
-
-- [ ] **Task 8.1:** Create Feature Tests
-  - Test query execution with valid credentials
-  - Test connection validation
-  - Test error handling
-
-- [ ] **Task 8.2:** Create Unit Tests
-  - Test DynamicConnectionManager
-  - Test QueryExecutor
-  - Test validators
-
-- [ ] **Task 8.3:** Manual API Testing
-  - Create Postman collection
-  - Test with real database instances
 
 ---
 
@@ -289,12 +271,6 @@ databaseConnect/
 ├── config/
 │   ├── database.php
 │   └── cors.php
-├── tests/
-│   ├── Feature/
-│   │   └── QueryExecutionTest.php
-│   └── Unit/
-│       ├── DynamicConnectionManagerTest.php
-│       └── QueryExecutorTest.php
 ├── storage/
 │   └── logs/
 │       └── api-queries.log
@@ -416,9 +392,6 @@ php artisan key:generate
 
 # Start development server
 php artisan serve
-
-# Run tests
-php artisan test
 ```
 
 ---
@@ -434,8 +407,7 @@ php artisan test
 | 5. Validation | ⏳ Pending | 0% | - |
 | 6. Response Format | ⏳ Pending | 0% | - |
 | 7. Security | ⏳ Pending | 0% | - |
-| 8. Testing | ⏳ Pending | 0% | - |
-| 9. Documentation | ⏳ Pending | 0% | - |
+| 8. Documentation | ⏳ Pending | 0% | - |
 
 **Legend:** ⏳ Pending | 🔄 In Progress | ✅ Complete | ⚠️ Blocked
 

@@ -14,7 +14,7 @@ use App\Http\Controllers\Api\ConnectionController;
 */
 
 // Protected API endpoints (require authentication)
-Route::middleware('api.token')->group(function () {
+Route::middleware(['api.token', 'throttle:api'])->group(function () {
     // Query execution endpoint
     Route::post('/query/execute', [QueryController::class, 'execute'])
         ->name('api.query.execute');

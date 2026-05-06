@@ -11,7 +11,7 @@
 
 ### 1. Server Requirements
 
-- PHP 8.3 or higher
+- PHP 8.2 or higher (Laravel 11+ requires 8.2+, Laravel 12 requires 8.2+)
 - Composer
 - Web server (Apache/Nginx)
 - PDO extensions for target databases:
@@ -138,10 +138,10 @@ php artisan migrate --force
 ### 8. Optimize Application
 
 ```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+php artisan optimize
 ```
+
+In Laravel 11/12, the `optimize` command handles configuration, routes, and views caching in one step.
 
 ### 9. Set Up Web Server
 
@@ -256,10 +256,10 @@ DB_PASSWORD=your_password
 - [ ] `ADMIN_EMAILS` set to trusted users only
 - [ ] HTTPS/SSL enabled
 - [ ] File permissions set correctly (775 for storage)
-- [ ] Rate limits configured appropriately
+- [ ] Rate limits configured in `AppServiceProvider.php`
 - [ ] Log monitoring set up
 - [ ] Regular backups scheduled
-- [ ] Security headers configured in web server
+- [ ] Security headers configured in web server or `bootstrap/app.php` middleware
 
 ## Platform-Specific Guides
 
@@ -414,9 +414,7 @@ composer dump-autoload --optimize
 git pull origin main
 composer install --no-dev --optimize-autoloader
 php artisan migrate --force
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+php artisan optimize
 ```
 
 ## Support
